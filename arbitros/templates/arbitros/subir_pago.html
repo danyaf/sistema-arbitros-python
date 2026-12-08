@@ -1,0 +1,20 @@
+{% extends "arbitros/base.html" %}
+
+{% block titulo %}Subir pago{% endblock %}
+{% block ancho %}angosta{% endblock %}
+
+{% block contenido %}
+<header class="encabezado"><h1>Subir pago</h1></header>
+<div class="cuerpo">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="campo">{{ form.cargo.as_field_group }}</div>
+    <div class="campo">{{ form.monto.as_field_group }}</div>
+    <div class="campo">{{ form.fecha_pago.as_field_group }}</div>
+    <div class="campo">{{ form.comprobante.as_field_group }}</div>
+    <button type="submit" class="boton">Enviar pago</button>
+  </form>
+  <p class="aparte"><a href="{% url 'cuenta' %}">← Volver a mi cuenta</a></p>
+</div>
+{% endblock %}

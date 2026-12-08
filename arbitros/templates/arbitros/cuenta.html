@@ -1,0 +1,103 @@
+{% extends "arbitros/base.html" %}
+
+{% block titulo %}Mi cuenta{% endblock %}
+
+{% block contenido %}
+<header class="encabezado"><h1>Mi cuenta</h1></header>
+<div class="cuerpo">
+
+  {% for mensaje in messages %}
+    <div class="mensaje">{{ mensaje }}</div>
+  {% endfor %}
+
+  {% if arbitro %}
+    <div class="perfil">
+      <img src="{{ arbitro.foto.url }}" alt="Mi foto">
+      <div>
+        <h2>{{ arbitro.nombre }} {{ arbitro.apellido_paterno }} {{ arbitro.apellido_materno }}</h2>
+        <div>Código: {{ arbitro.codigo }}</div>
+      </div>
+    </div>
+
+    <div class="datos">
+      <div class="dato"><span>CURP</span>{{ arbitro.curp }}</div>
+      <div class="dato"><span>Fecha de nacimiento</span>{{ arbitro.fecha_nacimiento|date:"d/m/Y" }}</div>
+      <div class="dato"><span>Correo</span>{{ arbitro.correo }}</div>
+      <div class="dato"><span>Teléfono</span>{{ arbitro.telefono }}</div>
+      <div class="dato"><span>Asociación</span>{{ arbitro.asociacion }}</div>
+      <div class="dato"><span>Lugar de nacimiento</span>{{ arbitro.lugar_nacimiento }}</div>
+    </div>
+
+    <h3 class="subtitulo">Mis pagos</h3>
+    <div class="resumen">
+      <div class="tarjeta"><span>Total a pagar</span><strong>${{ arbitro.total_cargos|floatformat:"2g" }}</strong></div>
+      <div class="tarjeta"><span>Pagado (aprobado)</span><strong>${{ arbitro.total_pagado|floatformat:"2g" }}</strong></div>
+      <div class="tarjeta debe"><span>Falta por pagar</span><strong>${{ arbitro.saldo|floatformat:"2g" }}</strong></div>
+    </div>
+
+    {% if cargos %}
+      <a href="{% url 'subir_pago' %}" class="boton">Subir un pago</a>
+
+      <h3 class="subtitulo">Lo que debo</h3>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Concepto</th><th>Monto</th><th>Pagado</th><th>Falta</th><th>Fecha límite</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            {% for cargo in cargos %}
+            <tr>
+              <td>{{ cargo.concepto }}</td>
+              <td>${{ cargo.monto|floatformat:"2g" }}</td>
+              <td>${{ cargo.pagado|floatformat:"2g" }}</td>
+              <td>${{ cargo.saldo|floatformat:"2g" }}</td>
+              <td>{{ cargo.fecha_limite|date:"d/m/Y"|default:"—" }}</td>
+              <td>{% if cargo.liquidado %}Pagado{% else %}Pendiente{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="caja">Por ahora no tienes cargos asignados.</div>
+    {% endif %}
+
+    {% if pagos %}
+      <h3 class="subtitulo">Pagos que he subido</h3>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Concepto</th><th>Monto</th><th>Estatus</th><th>Comprobante</th></tr>
+          </thead>
+          <tbody>
+            {% for pago in pagos %}
+            <tr>
+              <td>{{ pago.fecha_pago|date:"d/m/Y" }}</td>
+              <td>{{ pago.cargo.concepto }}</td>
+              <td>${{ pago.monto|floatformat:"2g" }}</td>
+              <td>
+                <span class="badge badge-{{ pago.estatus }}">{{ pago.get_estatus_display }}</span>
+                {% if pago.estatus == "R" and pago.motivo_rechazo %}<br><small>{{ pago.motivo_rechazo }}</small>{% endif %}
+              </td>
+              <td><a href="{{ pago.comprobante.url }}" target="_blank">Ver</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+  {% else %}
+    <div class="caja">
+      Esta cuenta no tiene un registro de árbitro asociado.
+      {% if user.is_staff %}<br><a href="/admin/">Ir al panel de administración</a>{% endif %}
+    </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="boton boton-sec">Cerrar sesión</button>
+  </form>
+
+</div>
+{% endblock %}

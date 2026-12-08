@@ -1,0 +1,371 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro de árbitro</title>
+    <style>
+      :root {
+        --verde: #1b5e20;
+        --encabezado: #0c5258;
+        --verde-claro: #e8f5e9;
+        --borde: #c9ced6;
+        --texto: #1f2933;
+        --fondo: #f2f4f7;
+        --error: #b00020;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+        background: var(--fondo);
+        color: var(--texto);
+        line-height: 1.4;
+      }
+      .pagina {
+        padding: clamp(10px, 4vw, 32px);
+      }
+
+      .hoja {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      /* Encabezado con logo: en celular el logo va arriba, en pantalla ancha a la izquierda */
+      .encabezado {
+        position: relative;
+        background: var(--encabezado);
+        color: #fff;
+        text-align: center;
+        padding: clamp(16px, 4vw, 28px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .encabezado .logo {
+        height: 56px;
+        width: auto;
+      }
+      .encabezado h1 {
+        margin: 0;
+        font-size: clamp(1.15rem, 4vw, 1.6rem);
+      }
+      .encabezado p {
+        margin: 6px 0 0;
+        opacity: 0.9;
+        font-size: 0.95rem;
+      }
+
+      @media (min-width: 720px) {
+        .encabezado {
+          flex-direction: row;
+          justify-content: center;
+          padding: 28px 170px;
+        }
+        .encabezado .logo {
+          position: absolute;
+          left: 24px;
+          top: 50%;
+          transform: translateY(-50%);
+          height: 76px;
+        }
+      }
+
+      form {
+        padding: clamp(16px, 4vw, 32px);
+      }
+
+      .seccion {
+        margin-bottom: 28px;
+      }
+      .seccion h2 {
+        margin: 0 0 14px;
+        font-size: 1rem;
+        color: var(--verde);
+        border-bottom: 2px solid var(--verde);
+        padding-bottom: 6px;
+      }
+
+      /* Rejilla de 12 columnas: en celular todo ocupa el ancho completo */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .grid > * {
+        grid-column: span 12;
+      }
+
+      @media (min-width: 640px) {
+        .col-6 {
+          grid-column: span 6;
+        }
+        .col-4 {
+          grid-column: span 6;
+        }
+      }
+      @media (min-width: 860px) {
+        .col-4 {
+          grid-column: span 4;
+        }
+      }
+
+      label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      input:not([type="checkbox"]),
+      select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 16px;
+        color: inherit;
+        background: #fff;
+        border: 1px solid var(--borde);
+        border-radius: 8px;
+      }
+      input:focus,
+      select:focus {
+        outline: 3px solid #a5d6a7;
+        border-color: var(--verde);
+      }
+      input[type="file"] {
+        padding: 8px;
+        background: #fafafa;
+        border-style: dashed;
+      }
+
+      .errorlist {
+        list-style: none;
+        margin: 6px 0 0;
+        padding: 0;
+        color: var(--error);
+        font-size: 0.85rem;
+      }
+      .errorlist li::before {
+        content: "⚠ ";
+      }
+
+      .aviso {
+        max-height: 180px;
+        overflow-y: auto;
+        padding: 12px;
+        font-size: 0.85rem;
+        background: #f7f7f7;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 14px;
+      }
+      .aviso.sin-limite {
+        max-height: none;
+        overflow: visible;
+        margin-bottom: 0;
+      }
+      .aviso a {
+        color: var(--verde);
+        font-weight: 600;
+        word-break: break-all;
+      }
+
+      .check {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-weight: 400;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+      .check input {
+        width: 22px;
+        height: 22px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      .boton {
+        width: 100%;
+        min-height: 48px;
+        background: var(--verde);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .boton:hover {
+        filter: brightness(1.1);
+      }
+      @media (min-width: 640px) {
+        .boton {
+          width: auto;
+          padding: 0 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pagina">
+      <div class="hoja">
+        <header class="encabezado">
+          <img
+            class="logo"
+            src="{% static 'arbitros/img/logo-fmf.png' %}"
+            alt="Federación Mexicana de Fútbol"
+          />
+          <div>
+            <h1>Formato de registro de árbitro</h1>
+            <p>Llena todos tus datos y sube tus documentos</p>
+          </div>
+        </header>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %} {{ form.non_field_errors }}
+
+          <section class="seccion">
+            <div class="aviso sin-limite">
+              La Federación Mexicana de Fútbol Asociación, A.C. ("FMF") con
+              domicilio en Av. Arboledas 101, San Mateo Otzacatipán C.P. 50200
+              en Toluca, Estado de México y mail privacidad@fmf.mx utilizará sus
+              datos personales aquí recabados para los fines indicados en el
+              Aviso de Privacidad Integral del Sector Amateur, disponible en
+              <a
+                href="https://fmf.mx/privacidad/aviso-de-privacidad-integral-sector-amateur_49"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://fmf.mx/privacidad/aviso-de-privacidad-integral-sector-amateur_49</a
+              >
+              [sección avisos de privacidad integrales].
+            </div>
+          </section>
+
+          <section class="seccion">
+            <h2>Datos de tu cuenta</h2>
+            <div class="grid">
+              <div class="col-4">{{ form.username.as_field_group }}</div>
+              <div class="col-4">{{ form.password1.as_field_group }}</div>
+              <div class="col-4">{{ form.password2.as_field_group }}</div>
+            </div>
+          </section>
+
+          <section class="seccion">
+            <h2>Datos del afiliado</h2>
+            <div class="grid">
+              <div class="col-4">{{ form.nombre.as_field_group }}</div>
+              <div class="col-4">
+                {{ form.apellido_paterno.as_field_group }}
+              </div>
+              <div class="col-4">
+                {{ form.apellido_materno.as_field_group }}
+              </div>
+              <div class="col-6">{{ form.curp.as_field_group }}</div>
+              <div class="col-6">{{ form.codigo.as_field_group }}</div>
+            </div>
+          </section>
+
+          <section class="seccion">
+            <h2>Nombre del padre / madre</h2>
+            <div class="grid">
+              <div class="col-4">{{ form.tutor_nombre.as_field_group }}</div>
+              <div class="col-4">
+                {{ form.tutor_apellido_paterno.as_field_group }}
+              </div>
+              <div class="col-4">
+                {{ form.tutor_apellido_materno.as_field_group }}
+              </div>
+            </div>
+          </section>
+
+          <section class="seccion">
+            <h2>Nacimiento y contacto</h2>
+            <div class="grid">
+              <div class="col-4">
+                {{ form.lugar_nacimiento.as_field_group }}
+              </div>
+              <div class="col-4">
+                {{ form.fecha_nacimiento.as_field_group }}
+              </div>
+              <div class="col-4">{{ form.sexo.as_field_group }}</div>
+              <div class="col-6">{{ form.correo.as_field_group }}</div>
+              <div class="col-6">{{ form.telefono.as_field_group }}</div>
+            </div>
+          </section>
+
+          <section class="seccion">
+            <h2>Asociación</h2>
+            <div class="grid">
+              <div class="col-6">{{ form.asociacion.as_field_group }}</div>
+              <div class="col-6">
+                {{ form.colegio_arbitros.as_field_group }}
+              </div>
+            </div>
+          </section>
+
+          <section class="seccion">
+            <h2>Documentos</h2>
+            <div class="grid">
+              <div class="col-6">{{ form.foto.as_field_group }}</div>
+              <div class="col-6">{{ form.acta_nacimiento.as_field_group }}</div>
+            </div>
+          </section>
+
+          <section class="seccion">
+            <h2>Declaración y aceptación</h2>
+            <div class="aviso">
+              Declaro bajo protesta de decir verdad que: 1. Me hago
+              completamente responsable de la veracidad de los documentos
+              entregados para mi afiliación y registro en el Sector Amateur. 2.
+              Actualmente no me encuentro bajo un proceso judicial o penal ante
+              ninguna autoridad municipal, estatal o federal. En caso de
+              falsedad en mi declaración, me hago responsable de las
+              consecuencias disciplinarias que puedan aplicadas. Asimismo,
+              autorizo a la Federación Mexicana de Fútbol Asociación, A.C,
+              Sector Amateur y a sus patrocinadores, a que sin restricción
+              alguna, de manera irrevocable y por tiempo indefinido, utilicen mi
+              imagen, voz y datos personales, del mismo modo, autorizo su
+              reproducción, transmisión, retransmisión, distribución y
+              exposición pública en comerciales, campañas promocionales, videos,
+              gráficas, textos, filminas y todo tipo de material suplementario y
+              de apoyo para la difusión y/o promoción en México y/o en el
+              extranjero por cualquier medio, ya sea impreso, electrónico o
+              cualquier otro del Sector Amateur. Por ello, no me reservo el
+              derecho a recibir pago de regalías o cualquier otro pago
+              relacionado al uso de mi imagen, voz y datos personales; así como,
+              examinar, calificar o aprobar los trabajos que se realicen tales
+              como grabación de videos, ediciones, secuencias, fotografías, y
+              comentarios que formule, entre otros.
+            </div>
+            <label class="check">
+              {{ form.acepto_aviso }}
+              <span>{{ form.acepto_aviso.label }}</span>
+            </label>
+            {{ form.acepto_aviso.errors }}
+          </section>
+
+          <button type="submit" class="boton">Enviar registro</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

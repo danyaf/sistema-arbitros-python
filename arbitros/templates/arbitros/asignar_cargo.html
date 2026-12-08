@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<p>
+  Vas a asignar este cargo a <strong>{{ arbitros|length }}</strong> árbitro(s).
+</p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  {% for a in arbitros %}
+    <input type="hidden" name="_selected_action" value="{{ a.pk }}">
+  {% endfor %}
+  <input type="hidden" name="action" value="asignar_cargo">
+
+  <input type="submit" name="aplicar" value="Asignar cargo" class="default">
+  <a href="{% url 'admin:arbitros_arbitro_changelist' %}" class="button cancel-link">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Sistema de árbitros{% endblock %}</title>
+  <style>
+    :root {
+      --verde: #0c5258;
+      --borde: #c9ced6;
+      --texto: #1f2933;
+      --fondo: #f2f4f7;
+      --error: #b00020;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.4;
+    }
+    .pagina { padding: clamp(10px, 4vw, 32px); }
+    .hoja {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .1);
+      overflow: hidden;
+    }
+    .hoja.angosta { max-width: 440px; }
+
+    .encabezado {
+      position: relative;
+      background: var(--verde);
+      color: #fff;
+      text-align: center;
+      padding: clamp(16px, 4vw, 28px);
+    }
+    .encabezado h1 { margin: 0; font-size: clamp(1.15rem, 4vw, 1.6rem); }
+
+    /* Logo pequeño en la esquina superior izquierda del encabezado */
+    .encabezado .logo {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      height: 40px;
+      width: auto;
+    }
+    /* Deja espacio a los lados para que un título largo no choque con el logo */
+    .encabezado:has(.logo) { padding-left: 80px; padding-right: 80px; }
+
+    .cuerpo { padding: clamp(16px, 4vw, 32px); }
+
+    label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+    input:not([type=checkbox]), select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+    }
+    input:focus { outline: 3px solid #a5d6a7; border-color: var(--verde); }
+    .campo { margin-bottom: 16px; }
+    .errorlist { list-style: none; margin: 6px 0 0; padding: 0; color: var(--error); font-size: .85rem; }
+
+    .boton {
+      width: 100%;
+      min-height: 48px;
+      background: var(--verde);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .boton-sec { background: #fff; color: var(--verde); border: 2px solid var(--verde); }
+    .aparte { text-align: center; font-size: .9rem; margin-top: 18px; }
+    a { color: var(--verde); }
+
+    .perfil { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .perfil img { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 3px solid var(--verde); }
+    .perfil h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .dato { background: #f7f8fa; border-radius: 8px; padding: 10px 12px; }
+    .dato span { display: block; font-size: .75rem; color: #6b7785; }
+    .caja { border: 2px dashed var(--borde); border-radius: 8px; padding: 18px; text-align: center; color: #6b7785; margin-bottom: 24px; }
+
+    .mensaje { background: #e8f5e9; border: 1px solid #a5d6a7; padding: 12px; border-radius: 8px; margin-bottom: 16px; }
+    .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .tarjeta { background: #f7f8fa; border-radius: 8px; padding: 12px; }
+    .tarjeta span { display: block; font-size: .75rem; color: #6b7785; }
+    .tarjeta strong { font-size: 1.3rem; }
+    .tarjeta.debe strong { color: var(--error); }
+    .subtitulo { font-size: 1rem; color: var(--verde); margin: 0 0 10px; }
+    .tabla-scroll { overflow-x: auto; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e8ec; white-space: nowrap; }
+    th { font-size: .75rem; text-transform: uppercase; color: #6b7785; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+    .badge-P { background: #fff3cd; color: #7a5b00; }
+    .badge-A { background: #d4edda; color: #14532d; }
+    .badge-R { background: #f8d7da; color: #842029; }
+    a.boton { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <div class="hoja {% block ancho %}{% endblock %}">
+      {% block contenido %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

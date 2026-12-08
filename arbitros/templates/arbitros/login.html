@@ -1,0 +1,23 @@
+{% extends "arbitros/base.html" %}
+{% load static %}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block ancho %}angosta{% endblock %}
+
+{% block contenido %}
+<header class="encabezado">
+  <img class="logo" src="{% static 'arbitros/img/logo-fmf.png' %}" alt="Federación Mexicana de Fútbol">
+  <h1>Iniciar sesión</h1>
+</header>
+<div class="cuerpo">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="campo">{{ form.username.as_field_group }}</div>
+    <div class="campo">{{ form.password.as_field_group }}</div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="boton">Entrar</button>
+  </form>
+  <p class="aparte">¿Aún no te registras? <a href="{% url 'registro' %}">Regístrate aquí</a></p>
+</div>
+{% endblock %}
